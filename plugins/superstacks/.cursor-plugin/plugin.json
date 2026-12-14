@@ -1,8 +1,8 @@
 {
   "name": "superstacks",
   "displayName": "Superstacks",
-  "version": "6.7.0",
-  "description": "Use for planning, TDD, verification loops, constraints, gardening, review, PRs, debugging, and ticket pipelines. Lean MIT skill stack for coding agents.",
+  "version": "6.8.0",
+  "description": "Use for learning from project decisions, planning changes, coordinating agents, debugging, test-driven development, code review and verified draft pull requests.",
   "author": {
     "name": "Kunanon Jarat",
     "email": "fronk.kunanon@gmail.com"
@@ -17,7 +17,10 @@
     "review",
     "debugging",
     "skills",
-    "agents"
+    "agents",
+    "agent-skills",
+    "multi-agent",
+    "planning"
   ],
   "logo": "assets/logo.svg"
 }

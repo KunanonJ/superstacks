@@ -7,6 +7,8 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [6.8.0] - 2026-12-14
+
 ### Added
 
 - `learn` turns founder decisions, project facts, corrections and verified outcomes into recommendations. Its optional offline helper groups comparable choices, keeps holds visible and tracks superseded evidence.

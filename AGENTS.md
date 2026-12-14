@@ -1,6 +1,6 @@
 # Superstacks contributor notes
 
-This repository is the Superstacks v6.7.0 plugin: a lean, MIT-licensed set of coding-agent skills at `plugins/superstacks/`.
+This repository contains the Superstacks v6.8.0 plugin, an MIT-licensed set of coding-agent skills at `plugins/superstacks/`.
 
 ## Layout
 

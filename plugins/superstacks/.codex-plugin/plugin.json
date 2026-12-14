@@ -1,8 +1,8 @@
 {
   "name": "superstacks",
   "displayName": "Superstacks",
-  "version": "6.7.0",
-  "description": "Use for planning, TDD, verification loops, constraints, gardening, review, PRs, debugging, and ticket pipelines. Lean MIT skill stack for coding agents.",
+  "version": "6.8.0",
+  "description": "Use for learning from project decisions, planning changes, coordinating agents, debugging, test-driven development, code review and verified draft pull requests.",
   "author": {
     "name": "Kunanon Jarat",
     "email": "fronk.kunanon@gmail.com"
@@ -17,13 +17,16 @@
     "review",
     "debugging",
     "skills",
-    "agents"
+    "agents",
+    "agent-skills",
+    "multi-agent",
+    "planning"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Superstacks",
     "shortDescription": "Lean agent workflow skills",
-    "longDescription": "Superstacks is a small MIT-licensed set of coding-agent skills: discovery, plans in the pull request body, test-driven development, verify-loop, verification before any success claim, two-axis review, draft pull requests, optional interrogate for one-way doors, constraints, gardening, and design grilling. Skills may tell the agent to run optional local helpers (git diff/log, a user-supplied test command, or an existing Playwright install). The plugin makes no network calls, collects no telemetry, and does not read credentials.",
+    "longDescription": "Superstacks gives coding agents 24 MIT-licensed skills. Learn from project decisions, clarify open questions, plan testable changes, coordinate parallel work and review the result before opening a draft pull request. Optional local helpers can run checks you choose. The plugin makes no network calls, collects no telemetry and does not read credentials.",
     "developerName": "Kunanon Jarat",
     "category": "Developer Tools",
     "capabilities": [
@@ -33,7 +36,7 @@
       "Draft PRs only"
     ],
     "defaultPrompt": [
-      "Write the plan in the PR body, then keep the pull request draft.",
+      "Learn from prior project decisions and suggest a plan. Show what can run in parallel. Stop before editing.",
       "Run TDD and verify-loop: name the check, fail it first, then go green.",
       "Do a two-axis code review, then open a draft pull request only."
     ],
@@ -43,7 +46,7 @@
   "extensions": {
     "com.openai": {
       "publication": {
-        "release_notes": "6.7.0 adds guidance on suites nobody runs for you, independence between open changes, settings meant to last for one transaction, and generated lists kept as rows and totals."
+        "release_notes": "6.8.0 adds Learn for recommendations based on project history and Swarm for coordinating parallel work. Owner decisions, Grilling and Writing plans now carry decisions through to verification."
       }
     }
   }
