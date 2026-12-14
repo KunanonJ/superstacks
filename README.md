@@ -5,7 +5,7 @@
 <h1 align="center">Superstacks</h1>
 
 <p align="center">
-  <strong>24 skills for Claude Code, Codex and Cursor</strong><br>
+  <strong>24 AI agent skills for Claude Code, Codex and Cursor</strong><br>
   Teach your coding agent how your team makes decisions, plans changes and proves they work.
 </p>
 
@@ -16,26 +16,26 @@
 </p>
 
 <p align="center">
+  <a href="#find-a-skill">Find a skill</a> ·
   <a href="#quick-start">Quick start</a> ·
-  <a href="#skills">Browse skills</a> ·
+  <a href="#skills">All 24 skills</a> ·
   <a href="https://github.com/KunanonJ/superstacks/releases/latest">Downloads</a> ·
   <a href="https://github.com/KunanonJ/superstacks/discussions">Discussions</a> ·
   <a href="https://github.com/KunanonJ/superstacks/releases.atom">Release feed</a>
 </p>
 
-## Try it on a real decision
+## Find a skill
 
-> We need a CSV export. Learn from our previous decisions, ask me only what still matters, then propose a plan and show what would prove it works. Stop before editing.
+Pick a task to read the skill, or [install Superstacks](#quick-start) and try a prompt in your project.
 
-Suppose your team previously chose to export all filtered matches. The last file had 12 rows, but the first six appeared twice. Superstacks gives your agent a way to turn that history into a test.
-
-| Skill | What the agent should do |
+| I want to… | Try this prompt |
 | --- | --- |
-| [Learn](plugins/superstacks/skills/learn/SKILL.md) | Find the earlier choice and the failed export. Recommend keeping the filter and checking the actual rows. |
-| [Owner decisions](plugins/superstacks/skills/owner-decisions/SKILL.md) | Check whether the earlier decision covers this audience and whether a hold still applies. |
-| [Grilling](plugins/superstacks/skills/grilling/SKILL.md) | Ask whether the export includes every page only if the project has no answer. |
-| [Writing plans](plugins/superstacks/skills/writing-plans/SKILL.md) | Specify a two-page test that compares all 12 expected IDs and catches a repeated page. |
-| [Swarm](plugins/superstacks/skills/swarm/SKILL.md) | Agree on the column format before splitting export and preview work. Plan a check on the combined result. |
+| [Learn from founder decisions](plugins/superstacks/skills/learn/SKILL.md) | Use Learn to recommend an approach. Cite the closest prior decision, its outcome and what changed. |
+| [Stress-test an idea](plugins/superstacks/skills/grilling/SKILL.md) | Grill me on this proposal. Check the repo first, then ask one question that could change the plan. |
+| [Plan a feature](plugins/superstacks/skills/writing-plans/SKILL.md) | Turn this issue into small steps with a test for each. Stop before editing. |
+| [Split work across agents](plugins/superstacks/skills/swarm/SKILL.md) | Use Swarm to identify independent tasks, shared files and one check for the combined result. |
+| [Debug a failure](plugins/superstacks/skills/diagnosing-bugs/SKILL.md) | Reproduce this failure and isolate its cause before proposing a fix. |
+| [Review a pull request](plugins/superstacks/skills/code-review/SKILL.md) | Compare this PR with the issue. Show missed requirements and regressions with file and line references. |
 
 ## Quick start
 
@@ -43,11 +43,11 @@ Suppose your team previously chose to export all filtered matches. The last file
 
 **Install the collection.** Choose one method for your setup.
 
-| Platform | Install |
+| Setup | Install |
 | --- | --- |
-| Claude Code | Run `/plugin marketplace add KunanonJ/superstacks`, then `/plugin install superstacks@superstacks`. |
-| Codex | Run `codex plugin marketplace add KunanonJ/superstacks`, then select Superstacks in the plugin directory. |
-| Cursor | Copy [the plugin folder](plugins/superstacks) to `~/.cursor/plugins/local/superstacks/`. |
+| Claude Code skills | Run `/plugin marketplace add KunanonJ/superstacks`, then `/plugin install superstacks@superstacks`. |
+| Codex skills | Run `codex plugin marketplace add KunanonJ/superstacks`, then select Superstacks in the plugin directory. |
+| Cursor skills | Copy [the plugin folder](plugins/superstacks) to `~/.cursor/plugins/local/superstacks/`. |
 | ZIP or manual | Download the [full plugin ZIP](https://github.com/KunanonJ/superstacks/releases/latest/download/superstacks-plugin.zip) or choose [individual skill ZIPs](https://github.com/KunanonJ/superstacks/releases/latest). |
 
 <details>
@@ -62,6 +62,17 @@ DISABLE_TELEMETRY=1 npx skills add KunanonJ/superstacks -g -s '*' --copy -y
 ```
 
 </details>
+
+## Try it on a real decision
+
+> We need a CSV export. Learn from our previous decisions, ask me only what still matters, then propose a plan and show what would prove it works. Stop before editing.
+
+Suppose the team chose to export all filtered matches. The last file had 12 rows, but the first six appeared twice. A row count alone would pass.
+
+1. [Learn](plugins/superstacks/skills/learn/SKILL.md) finds the earlier choice and the failed export. [Owner decisions](plugins/superstacks/skills/owner-decisions/SKILL.md) checks whether that choice covers the current audience.
+2. [Grilling](plugins/superstacks/skills/grilling/SKILL.md) asks about pagination only if the project leaves it open.
+3. [Writing plans](plugins/superstacks/skills/writing-plans/SKILL.md) specifies a two-page test. Compare the exported IDs with all 12 expected IDs and check that each appears once.
+4. [Swarm](plugins/superstacks/skills/swarm/SKILL.md) identifies what the export and preview must agree on before parallel work starts, such as column order.
 
 ## Follow updates
 
