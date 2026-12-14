@@ -1,16 +1,14 @@
 # GitHub repository metadata
 
-Suggested GitHub About fields for [`KunanonJ/superstacks`](https://github.com/KunanonJ/superstacks).
+GitHub About fields for [`KunanonJ/superstacks`](https://github.com/KunanonJ/superstacks).
 
 ## Description
 
-Lean MIT skill stack for coding agents: plans, TDD, verify-loop, constraints, review, PRs, and ticket pipelines.
-
-(under 120 characters)
+24 skills for Claude Code, Codex and Cursor. Learn from project decisions, plan work, coordinate agents and verify changes.
 
 ## Homepage
 
-https://github.com/KunanonJ/superstacks
+https://kunanonj.com/skills
 
 ## Topics
 
@@ -29,6 +27,11 @@ https://github.com/KunanonJ/superstacks
 - domain-modeling
 - safety
 - draft-pr
+- claude-code
+- codex
+- cursor
+- multi-agent
+- ai-coding
 
 ## Social preview
 

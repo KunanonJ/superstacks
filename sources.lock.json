@@ -1,6 +1,6 @@
 {
   "plugin": "superstacks",
-  "version": "6.7.0",
+  "version": "6.8.0",
   "repository": "https://github.com/KunanonJ/superstacks",
   "sources": [
     {
@@ -197,11 +197,11 @@
     }
   },
   "dest_sha256": {
-    ".claude-plugin/plugin.json": "6c3b0cebfd676ceafe19fed966fea5b57b8c36a3059b58d45f5ec6b684f0d3be",
-    ".codex-plugin/plugin.json": "4740157f23e30060e8d7ef38b71e68d8466d1c6b848585a2ee6bd3455b08d114",
-    ".cursor-plugin/plugin.json": "5b5362d38313870ebb97b2be9138f4fafe833e00c15d81ad9d34b37132da24b1",
+    ".claude-plugin/plugin.json": "aff14b00c1cade194e1aeb47ec70f5d2204a3831cedc752bf7b9b903cb937568",
+    ".codex-plugin/plugin.json": "30e150b06ce1eb27c14beabd684340a05f62f1e48ae012c19f5195d5a779a5cc",
+    ".cursor-plugin/plugin.json": "2ebb0e1971034fb23f0d416713741f96c5e80e8c64c886d6d92eee4b189a7774",
     "LICENSE": "7fce1ee5b8a12918fdc25342b1e8e348c1f7cf588cf6d9224767dd54468cfb3c",
-    "README.md": "ca380beaae4a9c41db62cbd4678b4593339f88b755626b4af4d2a27d0a311127",
+    "README.md": "4a91cc7d182714326a7ba489381cf85ecacf269b576649a589ab4955618c0faf",
     "SECURITY.md": "dcd7e34aa0149adc62cfdcf790c84e4826bb40f7367592d72be30e4d61d0e772",
     "THIRD_PARTY.md": "57d4c838d28934261465850be260e6fe4d32c0c989f5f2da5c535baf5168ea3b",
     "assets/icon-16.png": "5dda6b14b54ea384ec401734d38035780eae6a2162a1ffa96a90adca5a96e1fc",

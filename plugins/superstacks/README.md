@@ -2,7 +2,7 @@
 
 ![Superstacks](assets/logo.svg)
 
-Superstacks is a small, MIT-licensed plugin of coding-agent skills. It covers discovery, implementation plans, test-driven development, a verify-loop, two-axis review, draft pull requests, optional adversarial review, design grilling, and coordinator skills for constraints, intake, gardening, and sampling.
+Superstacks brings 24 MIT-licensed skills to coding agents. Use project history to recommend a solution, plan the work, coordinate agents and verify the result before opening a draft pull request.
 
 This plugin does not ship MCP servers, hooks, commands, or custom agents. Skills are markdown plus a few text helpers. Nothing in the pack runs in the background.
 
@@ -23,7 +23,7 @@ Install from [`KunanonJ/superstacks`](https://github.com/KunanonJ/superstacks).
 | `npx skills add` | `DISABLE_TELEMETRY=1 npx skills add KunanonJ/superstacks -g -s '*' --copy -y` |
 | Plain copy | Copy any `skills/<name>/` folder into the agent's skills directory |
 
-Nested per-skill ZIPs use a `<skill>/SKILL.md` layout. `dist/flat/` puts `SKILL.md` at the zip root for directories that need that layout. The plugin ZIP is the OpenAI portal bundle. Attach `dist/` artifacts to a GitHub Release when you publish a version; this repository does not create tags for you.
+Get the full plugin or individual skills from [GitHub Releases](https://github.com/KunanonJ/superstacks/releases/latest). Each `<skill>.zip` contains `<skill>/SKILL.md`. Choose `<skill>-flat.zip` if your uploader needs `SKILL.md` at the root. To follow updates, select **Watch → Custom → Releases** on GitHub or subscribe to the [release feed](https://github.com/KunanonJ/superstacks/releases.atom).
 
 ## Skills
 
