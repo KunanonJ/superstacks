@@ -1,29 +1,35 @@
 ---
 name: grilling
-description: Use when the user wants to stress-test a plan, decision, or idea, or uses any grill trigger phrases.
+description: Use when asked to grill me, stress-test an idea or resolve design decisions whose answers change the plan. Look up facts first and ask only the owner choices that remain.
 license: MIT
 ---
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+# Grill a proposal
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+Use `ama` to clarify the assignment. Use this interview when the outcome is known but a design choice changes what someone will experience, what the project pays for or what it risks. If the work is fully specified, skip the interview.
 
-Format a round like so:
+## Build the decision tree
 
-```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+1. State the outcome, the person affected and one observable example of success. Check the implementation, tests, prior attempts and `owner-decisions`. Cite the evidence briefly.
+2. Separate facts to look up, settled decisions, reversible engineering choices and open owner decisions. Resolve facts yourself. If evidence is unavailable, mark the gap and block only the conclusions that require it.
+3. Give each open choice a stable ID and list the decisions it depends on. Follow consequences through the normal case, failure, recovery and rollback. Check access, cost, privacy and existing users where relevant. Drop any question whose answers lead to the same plan.
 
-➡️ <your recommended answer>
+## Ask the next useful question
 
----
+The **frontier** contains only unanswered choices whose prerequisites are settled. Start with the one that removes the most uncertainty. Ask one at a time in conversation. For an asynchronous round, group up to four independent questions using the `ama` format. Never attach an unrelated execution approval to a design choice.
 
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+Give one concrete example, the real options, your recommendation and its strongest downside. Distinguish a precedent from a requirement. If you cannot recommend honestly, name the missing fact. Keep the IDs stable across rounds and reuse pending questions.
 
-➡️ <your recommended answer>
-```
+> Q1. When someone exports a filtered list of 12 out of 300 rows, should the file contain 12 or 300?
+>
+> A. The 12 visible matches (recommended). The file matches the filter, but exporting everything takes another step.
+>
+> B. All 300 rows the person may access. This saves a step but includes rows the person hid.
 
-Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
+If Q1 is A, check how pagination works. If six matches are on each page and the existing contract already says "all matches", the test expects 12. Otherwise ask whether to include matches across pages. Skip that question entirely for B.
 
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent to find it; don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
+## Close only the answered branches
 
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+Match replies to IDs through `owner-decisions`. Recompute the frontier after every answer. Retire obsolete questions, keep explicit holds and continue independent discovery if the owner is away. Never infer consent from silence.
+
+Hand `writing-plans` a short list. For each ID give the selected behavior and source, an example with expected output, exclusions, and any remaining dependency or hold. Identify assumptions separately. Stop when the owner can see the outcome and every open choice either has an answer or a named blocker. A settled design alone does not authorize execution.

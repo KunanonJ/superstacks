@@ -21,4 +21,6 @@ say ready" step (`verification-before-completion`), and the `## Review` section 
 
 `*-v6.7.patch` files document dest-only edits stacked on the v6.6 dest copies: the "suites nobody runs for you" and "no shared file is not independence" sections (`verification-before-completion`), the one-transaction setting case (`test-driven-development`), the hand-made break bullet (`interrogate` rubric) and the generated-lists section (`writing-plans`). Each is a plain `git diff` of the skill folder from the 6.6.1 tree.
 
+`*-delivery.patch` files document changes to `grilling` and `writing-plans` on top of the 6.7.0 destination copies. Apply from the repository root after the earlier patches. The upstream revisions and copied hashes stay pinned.
+
 Pins and sha256 hashes live in `/sources.lock.json`.

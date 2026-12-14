@@ -66,6 +66,19 @@ flowchart LR
 
 Off-pipeline (user-invoked): `mistake-to-constraint`, `steer-miner`, `intake-triage`, `gardening`, `sample-review`.
 
+## From an owner decision to verified work
+
+Try “Grill me on exporting a filtered list, then plan the work. Show whether two people can safely split it.” Planning stops before anyone starts work.
+
+| Step | What to expect |
+| --- | --- |
+| [Owner decisions](plugins/superstacks/skills/owner-decisions/SKILL.md) | Reuse a current rule. Keep limits, one-time approvals and holds attached to the question that established them. |
+| [Grilling](plugins/superstacks/skills/grilling/SKILL.md) | Look up existing behavior. Ask whether the file should contain 12 matches or all 300 accessible rows. Only ask about pagination if it matters. |
+| [Writing plans](plugins/superstacks/skills/writing-plans/SKILL.md) | Turn the answer into an acceptance check. Compare exact row IDs across two pages to catch a duplicated first page. |
+| [Swarm](plugins/superstacks/skills/swarm/SKILL.md) | Stay with one writer until the format is agreed. Then check declared paths and shared resources, and test the combined export and preview. |
+
+The optional [wave checker](plugins/superstacks/skills/swarm/scripts/check_wave.py) reads a JSON array from standard input and reports conflicting claims. It does not inspect the checkout or launch workers. See [practice cases](evals/decision-to-delivery.md) for partial replies, changing inputs and recovery.
+
 ## Skills
 
 | Skill | Invocation | Source |
@@ -74,6 +87,7 @@ Off-pipeline (user-invoked): `mistake-to-constraint`, `steer-miner`, `intake-tri
 | owner-decisions | model | this repo |
 | ama | model | this repo |
 | writing-plans | model | obra/superpowers |
+| swarm | model | this repo |
 | test-driven-development | model | obra/superpowers |
 | verification-before-completion | model | obra/superpowers |
 | diagnosing-bugs | model | mattpocock/skills |

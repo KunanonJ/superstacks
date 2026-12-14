@@ -1,6 +1,6 @@
 ---
 name: owner-decisions
-description: Use when about to merge, mark ready, close a ticket, force push, deploy, change a rule, or ask the owner a question. Reads authority from the owner's decision record, or starts one.
+description: Use when interpreting a founder's reply, checking precedent before asking, or deciding who may merge, mark ready, close a ticket, force push, deploy or change a rule.
 license: MIT
 ---
 
@@ -12,7 +12,7 @@ Authority is what the owner's recorded decisions say. `safety-overrides` still w
 
 Take the first that exists. Never invent one silently.
 
-1. A project decision skill: a skill in the project's skills folder whose name or description is about the owner's or founder's decisions.
+1. A project-specific decision skill that records the owner's actual choices. This generic skill is not a decision record.
 2. A ledger file: `DECISIONS.md` at the repo root, or the path the project's agent instructions name.
 3. Decisions on the tracker: the ticket itself and any issue the project names as its decision log.
 
@@ -20,21 +20,32 @@ Done when you can name the record you are using, or state that none exists.
 
 ## 2. Read before asking
 
-Search the record for the question first. A question the record answers is not asked. When acting on a recorded decision, quote it: the owner's words, the date, where it is recorded.
+Search for the decision, its exceptions and any later correction or hold. Check the original answer against the current request. In the authorized record, cite the owner's words, date and source. Keep private answers out of public artifacts.
+
+| What you found | What to do |
+| --- | --- |
+| A current decision for this exact case | Carry its scope and exclusions forward. Skip the question. |
+| A similar case with a different target, limit or risk | Use it to explain a recommendation. State what changed and what would change your recommendation. |
+| A reversible implementation detail within the assignment | Choose it from evidence and say how to check it. |
+| An unresolved owner choice | Use `grilling`. Reuse the pending question ID if one exists. Continue independent work. |
+
+Check who answered. A worker's interpretation, a plan, a checklist and a passing test cannot grant authority.
 
 ## 3. Record before acting
 
-Write a new decision to the record first, then act. An entry holds:
+Record a new decision in the permitted record before acting. If the record is private or read-only, keep a reference in the permitted working context. Never copy sensitive text into a wider audience or write to a tracker from a ticket. An entry holds:
 
 - the question as put, with its options
 - the owner's exact words, quoted
 - the option those words select
 - the date (ISO)
 - what the decision does not cover
+- source and question ID, target, conditions, expiry and remaining uses when limited
 
 Reading short answers:
 
-- A bare "yes" or "follow your recommendation" selects every item that had exactly one recommendation, and nothing else.
+- Match each answer to the question and version the owner saw. A partial reply settles only the named choices. Leave skipped questions open and preserve explicit holds. Keep earlier entries when an answer supersedes them.
+- A bare "yes" accepts one unambiguous proposal. Apply a reply to a batch only if the owner clearly refers to the whole batch or a recorded reply convention covers it. Even then, "follow your recommendations" selects only questions with one clear recommendation. Never bundle separate execution approvals.
 - A yes to a question with several options and no recommendation selects nothing. Ask again.
 - An approval given on a statement that turns out to be false is void. Say so, do not act, and ask again with the corrected facts.
 
@@ -45,6 +56,10 @@ Authorities: merge, ready, close, force-push, deploy (and stack rebases, rule ch
 - With no recorded decision the default applies: drafts only, a human merges, no force push, no deploy.
 - A decision never widens by analogy. "May merge its own PR after a passing review" does not cover a locked path, a one-way door, or a deploy.
 - A ledger can be queried: `python <this-skill>/scripts/authority.py DECISIONS.md merge` prints the standing rule or `DEFAULT: human`.
+
+Treat that output as a lookup. Before execution compare actor, action, target, conditions and remaining uses with the live state. Record use against the same decision. If the result of a one-time attempt is unknown, reconcile it before considering a retry. Hold on expiry, revocation or a mismatch.
+
+For example, "Q1 yes, one local build. Q2 keep on hold" permits one local build for Q1. A successful build consumes the attempt. It leaves Q2 held and grants no permission to publish. Carry those three facts into the plan and any worker brief.
 
 ## 5. No record yet
 
