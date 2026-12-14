@@ -4,7 +4,7 @@ GitHub About fields for [`KunanonJ/superstacks`](https://github.com/KunanonJ/sup
 
 ## Description
 
-24 skills for Claude Code, Codex and Cursor. Learn from project decisions, plan work, coordinate agents and verify changes.
+24 AI agent skills for Claude Code, Codex and Cursor. Learn from project history and founder decisions, plan multi-agent work with Swarm, and verify changes with TDD and code review.
 
 ## Homepage
 
@@ -12,26 +12,26 @@ https://kunanonj.com/skills
 
 ## Topics
 
-- superstacks
 - agent-skills
-- skills
-- workflow
-- tdd
-- code-review
-- debugging
-- pull-requests
-- verification
-- mit-license
+- agentic-workflows
+- ai-agent-skills
 - ai-agents
-- planning
-- domain-modeling
-- safety
-- draft-pr
 - claude-code
+- claude-code-plugin
+- claude-code-skills
+- code-review
 - codex
+- codex-plugin
+- codex-skills
+- coding-agents
 - cursor
+- cursor-plugin
+- cursor-skills
+- debugging
 - multi-agent
-- ai-coding
+- planning
+- tdd
+- verification
 
 ## Social preview
 
