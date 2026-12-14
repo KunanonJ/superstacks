@@ -18,6 +18,8 @@ Skip when the work is already clear. Never re-ask what the owner's decision reco
 
 Re-read the request. Read the code, the ticket and its history, the docs and the decision record. Whatever looking can answer, looking answers.
 
+When earlier choices might change your recommendation, use `learn` if available. Compare the founder's priorities with the measured results. Explain any reason to recommend a different path this time.
+
 Say what was found in one or two lines, so the owner sees the homework was done.
 
 ## 3. Sort every open point

@@ -1,6 +1,12 @@
 # Skill trigger phrases for eval harnesses.
 
 skills:
+  learn:
+    - learn from this project's history and founder decisions
+    - which solution best fits the tradeoffs the founder has chosen before
+    - what did we learn from the last release and what should we do differently
+    - the founder changed their mind, update the recommendation for next time
+    - compare our earlier choices with the actual outcomes and challenge my assumption
   verify-loop:
     - before writing code define a deterministic check
     - run the acceptance check red then green

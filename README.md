@@ -66,6 +66,14 @@ flowchart LR
 
 Off-pipeline (user-invoked): `mistake-to-constraint`, `steer-miner`, `intake-triage`, `gardening`, `sample-review`.
 
+## Learn from past decisions
+
+Ask “Learn from our project history. Based on the founder's earlier choices, what solution would you recommend today?” The [learn skill](plugins/superstacks/skills/learn/SKILL.md) looks for comparable decisions, corrections, failures and verified outcomes. It explains its recommendation, the strongest tradeoff, what would change its mind and what still needs a decision.
+
+For example, two past decisions favored exporting all filtered matches. The last export duplicated a page. The recommendation should preserve that goal, test exact row identities and respect any hold on publishing.
+
+The skill uses the project's permitted private records. Without a writable record it tells you which lessons are session-only. It never trains a model, runs a background collector or turns a predicted preference into permission. [Replay a fictional example](plugins/superstacks/skills/learn/references/history.md) with the optional offline helper.
+
 ## From an owner decision to verified work
 
 Try “Grill me on exporting a filtered list, then plan the work. Show whether two people can safely split it.” Planning stops before anyone starts work.
@@ -85,6 +93,7 @@ The optional [wave checker](plugins/superstacks/skills/swarm/scripts/check_wave.
 | --- | --- | --- |
 | verify-loop | model | this repo |
 | owner-decisions | model | this repo |
+| learn | model | this repo |
 | ama | model | this repo |
 | writing-plans | model | obra/superpowers |
 | swarm | model | this repo |
