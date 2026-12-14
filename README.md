@@ -19,6 +19,7 @@
   <a href="#find-a-skill">Find a skill</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#skills">All 24 skills</a> ·
+  <a href="https://www.skills.sh/kunanonj/superstacks">skills.sh</a> ·
   <a href="https://github.com/KunanonJ/superstacks/releases/latest">Downloads</a> ·
   <a href="https://github.com/KunanonJ/superstacks/discussions">Discussions</a> ·
   <a href="https://github.com/KunanonJ/superstacks/releases.atom">Release feed</a>
@@ -39,7 +40,9 @@ Pick a task to read the skill, or [install Superstacks](#quick-start) and try a 
 
 ## Quick start
 
-**Try one skill with the [skills.sh CLI](https://skills.sh/docs/cli).** Run the first command to browse the collection without installing. The second installs Learn in your project. Choose your agent when prompted.
+**Browse online.** The first six groups on [skills.sh](https://www.skills.sh/kunanonj/superstacks) cover the current collection. Its “Other skills” section includes older entries. You can also [browse by name on Agent-Skills.md](https://agent-skills.md/authors/kunanonj) or preview [Learn](https://agentskill.sh/@kunanonj/learn) and [Swarm](https://agentskill.sh/@kunanonj/swarm) on AgentSkill.sh.
+
+**Try one skill with the [skills.sh CLI](https://skills.sh/docs/cli).** The first command lists what you can install from the repository today. The second installs Learn in your project. Choose your agent when prompted.
 
 ```sh
 npx skills add KunanonJ/superstacks --list
