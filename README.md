@@ -39,7 +39,16 @@ Pick a task to read the skill, or [install Superstacks](#quick-start) and try a 
 
 ## Quick start
 
-**Try one skill.** [Download Learn](https://github.com/KunanonJ/superstacks/releases/latest/download/learn.zip) and extract the `learn/` folder into your agent's skills directory. For an uploader that needs `SKILL.md` at the ZIP root, use [Learn flat](https://github.com/KunanonJ/superstacks/releases/latest/download/learn-flat.zip).
+**Try one skill with the [skills.sh CLI](https://skills.sh/docs/cli).** Run the first command to browse the collection without installing. The second installs Learn in your project. Choose your agent when prompted.
+
+```sh
+npx skills add KunanonJ/superstacks --list
+npx skills add KunanonJ/superstacks --skill learn
+```
+
+Replace `learn` with any [skill name](#skills). The CLI reports anonymous install counts to [skills.sh](https://skills.sh/docs/faq) by default. To opt out, prefix the command with `DISABLE_TELEMETRY=1`.
+
+**Prefer a ZIP?** [Download Learn](https://github.com/KunanonJ/superstacks/releases/latest/download/learn.zip) and extract the `learn/` folder into your agent's skills directory. For an uploader that needs `SKILL.md` at the ZIP root, use [Learn flat](https://github.com/KunanonJ/superstacks/releases/latest/download/learn-flat.zip).
 
 **Install the collection.** Choose one method for your setup.
 

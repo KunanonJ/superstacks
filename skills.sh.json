@@ -1,0 +1,37 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "paths": ["./plugins/superstacks/skills"],
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Project decisions",
+      "description": "Learn from prior choices, check who can decide and ask only the questions still open.",
+      "skills": ["learn", "owner-decisions", "grilling", "grill-with-docs", "interrogate"]
+    },
+    {
+      "title": "Planning and delegation",
+      "description": "Turn requests into testable plans and split work safely across agents.",
+      "skills": ["writing-plans", "swarm", "intake-triage", "ama", "ticket-pipeline"]
+    },
+    {
+      "title": "Repository context",
+      "description": "Trace how the code works, agree on vocabulary and document conventions for agents.",
+      "skills": ["how", "domain-modeling", "workflow-profile", "writing-for-agents"]
+    },
+    {
+      "title": "Debugging and testing",
+      "description": "Reproduce a failure, write a regression test and verify the final change.",
+      "skills": ["diagnosing-bugs", "test-driven-development", "verify-loop", "verification-before-completion"]
+    },
+    {
+      "title": "Pull requests",
+      "description": "Check changes against requirements, prepare a draft PR and review merged work.",
+      "skills": ["code-review", "pr", "sample-review"]
+    },
+    {
+      "title": "Continuous improvement",
+      "description": "Identify repeated corrections, turn them into checks and address maintenance debt.",
+      "skills": ["mistake-to-constraint", "steer-miner", "gardening"]
+    }
+  ]
+}

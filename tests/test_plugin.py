@@ -58,6 +58,18 @@ def test_skill_frontmatter() -> None:
         assert desc.startswith("Use when") or desc.startswith("Use for")
 
 
+def test_skills_sh_catalog_covers_each_skill_once() -> None:
+    config = json.loads((ROOT / "skills.sh.json").read_text(encoding="utf-8"))
+    assert config["paths"] == ["./plugins/superstacks/skills"]
+    groups = config["groupings"]
+    assert 1 <= len(groups) <= 50
+    for group in groups:
+        assert group["title"].strip()
+        assert 1 <= len(group["skills"]) <= 500
+    listed = [name for group in groups for name in group["skills"]]
+    assert sorted(listed) == sorted(path.parent.name for path in (PLUGIN / "skills").glob("*/SKILL.md"))
+
+
 def test_codex_interface() -> None:
     data = json.loads((PLUGIN / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8"))
     assert data["skills"] == "./skills/"
