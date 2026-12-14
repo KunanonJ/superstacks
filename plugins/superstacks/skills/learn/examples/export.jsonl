@@ -1,0 +1,4 @@
+{"project":"demo","topic":"export","scope":"staff","id":"D1","date":"2026-06-01","kind":"decision","choice":"matches","summary":"For staff reports, export all matches to respect the applied filter."}
+{"project":"demo","topic":"export","scope":"staff","id":"D2","date":"2026-06-04","kind":"decision","choice":"matches","summary":"For staff lists, include matches beyond the first page so totals reconcile."}
+{"project":"demo","topic":"export","scope":"staff","id":"T1","date":"2026-06-05","kind":"outcome","summary":"A 12-row file repeated the first six rows. Only six unique IDs were present."}
+{"project":"demo","topic":"export","scope":"staff","id":"H1","date":"2026-06-06","kind":"hold","summary":"Pause staff exports until a person verifies row identity across pages."}

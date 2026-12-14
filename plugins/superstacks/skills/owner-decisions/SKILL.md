@@ -67,6 +67,10 @@ Create `DECISIONS.md` from `templates/DECISIONS.md` only when the owner asks for
 
 ## 6. Learn
 
+Before offering a solution, use `learn` when available to compare earlier decisions with their results and the strongest counterexample. Explain which parts of the current case differ. A prediction belongs in the recommendation, never in the owner's decision record.
+
+After a new answer or correction, link the original entry in the project's permitted private notes. Add verified outcomes separately when they become available. Do not count a duplicate report as another choice.
+
 When the ledger holds five or more decisions of the same kind, propose a standing rule that would have answered them. Do not apply it. Show a short table:
 
 | Proposed rule | Scope | Exceptions | Decisions it rests on |

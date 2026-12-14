@@ -9,6 +9,7 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Added
 
+- `learn` turns founder decisions, project facts, corrections and verified outcomes into recommendations. Its optional offline helper groups comparable choices, keeps holds visible and tracks superseded evidence.
 - `swarm` guides a coordinator through choosing one writer or several, checking ownership, resuming a checkpoint and verifying the combined change. Its optional offline helper detects overlapping paths and shared exclusive resources.
 
 ### Changed

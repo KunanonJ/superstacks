@@ -29,7 +29,9 @@ Nested per-skill ZIPs use a `<skill>/SKILL.md` layout. `dist/flat/` puts `SKILL.
 
 User-invoked skills (`disable-model-invocation: true`): `how`, `grill-with-docs`, `interrogate`, `ticket-pipeline`, `workflow-profile`, `mistake-to-constraint`, `steer-miner`, `intake-triage`, `gardening`, `sample-review`.
 
-Model-invoked: `owner-decisions`, `ama`, `grilling`, `writing-plans`, `swarm`, `verify-loop`, `test-driven-development`, `verification-before-completion`, `diagnosing-bugs`, `code-review`, `pr`, `writing-for-agents`, `domain-modeling`.
+Model-invoked: `learn`, `owner-decisions`, `ama`, `grilling`, `writing-plans`, `swarm`, `verify-loop`, `test-driven-development`, `verification-before-completion`, `diagnosing-bugs`, `code-review`, `pr`, `writing-for-agents`, `domain-modeling`.
+
+Try “Learn from our project decisions and outcomes. What should we do next, and what would change your recommendation?” The optional `learn/scripts/recall.py` helper reads an index from standard input. Learning uses authorized project context and storage. Nothing watches your sessions.
 
 Try “Grill me on the unsettled choices, then write a plan and check whether the tasks can run in parallel.” The optional `swarm/scripts/check_wave.py` helper compares declared paths and exclusive resources from standard input. It launches no workers.
 
