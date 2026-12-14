@@ -16,8 +16,19 @@ skills:
     - which test suites does neither the pipeline nor the pre-push hook run
     - these two open PRs share no file, can I call them independent
   writing-plans:
+    - turn these three owner decisions into tasks with checks and a rollback plan
+    - resume the plan from the last verified revision
     - the plan has a step that deletes a record in another system
     - every open PR conflicts on the generated inventory file
+  grilling:
+    - grill me on which rows a filtered export should include
+    - stress-test this design one question at a time
+    - which questions on this plan depend on the first answer
+  swarm:
+    - can two agents work on these tasks in parallel
+    - check whether these work assignments overlap before we start
+    - the worker stopped before committing, how do we resume safely
+    - both branches passed alone, verify their combined result
   ticket-pipeline:
     - run this ticket from discovery to a draft PR
     - which pipeline steps have evidence
@@ -42,6 +53,8 @@ skills:
     - sample five merged PRs from today
     - propose environment tightenings not per-PR comments
   owner-decisions:
+    - the founder approved only the first choice, what remains on hold
+    - we used our one retry, does the earlier approval still count
     - can the agent merge this PR
     - before asking the owner a question check what they already decided
     - record the owner's decision before acting on it

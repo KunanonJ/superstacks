@@ -1,6 +1,6 @@
 ---
 name: writing-plans
-description: Use when you have a spec or requirements for a multi-step task, before touching code
+description: Use when turning a spec or settled decisions into a testable plan, sequencing dependent changes or resuming a multi-step task before touching code.
 license: MIT
 ---
 
@@ -12,11 +12,15 @@ Write implementation plans for an engineer who has not seen this codebase or thi
 
 **Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
 
-**Context:** If working in an isolated worktree, the user already created it.
+**Context:** Verify the actual checkout, base revision, existing owners and uncommitted work. Preserve any earlier checkpoint.
 
-**Save plans to:** the pull request body (a `## Plan` section). Do not write plan files under `docs/`. User preferences for plan location override this default.
+**Save plans to:** the pull request body (a `## Plan` section). When planning only or without a permitted PR, return that section inline. Do not write plan files under `docs/` or open a PR just to store a plan.
 
 ## Scope Check
+
+Start with read-only discovery. Trace one input through its callers to the visible result. Find the existing test, current failure and relevant constraints. Separate observed facts from hypotheses. If evidence is unavailable, name the missing check.
+
+Read `owner-decisions` and bring forward the IDs, examples, exclusions and holds from `grilling`. Route only new material decisions back to the owner. A held task blocks its dependents. Leave independent tasks runnable within their existing authority.
 
 If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
 
@@ -60,6 +64,10 @@ independently testable deliverable.
 
 **Goal:** [One sentence describing what this builds]
 
+**Evidence:** [Base revision, current behavior, relevant paths and reproducible baseline]
+
+**Decisions and limits:** [IDs, selected behavior, acceptance examples, exclusions, assumptions and blocked work]
+
 **Architecture:** [2-3 sentences about approach]
 
 **Tech Stack:** [Key technologies/libraries]
@@ -94,6 +102,8 @@ owns the code, in that task's own step style.]
 ````markdown
 ### Task N: [Component Name]
 
+**Owner and order:** [One writer, prerequisites, parallel work allowed, status and existing checkpoint]
+
 **Files:**
 - Create: `exact/path/to/file.py`
 - Modify: `exact/path/to/existing.py:123-145`
@@ -116,7 +126,7 @@ def test_specific_behavior():
 - [ ] **Step 2: Run test to verify it fails**
 
 Run: `pytest tests/path/test.py::test_name -v`
-Expected: FAIL with "function not defined"
+Expected: FAIL at the behavior assertion. A setup failure, missing dependency or skipped suite leaves this proof open.
 
 - [ ] **Step 3: Implement `function(input: InputType) -> ResultType` in `exact/path/to/file.py`**
 
@@ -129,7 +139,7 @@ algorithm they do not determine.
 Run: `pytest tests/path/test.py::test_name -v`
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [ ] **Step 5: Commit only when authorized, otherwise hand off the scoped diff**
 
 ```bash
 git add tests/path/test.py src/path/file.py
@@ -183,6 +193,14 @@ Prove the split with real merges in a temporary repository: two changes far apar
 
 Compare a generated list only on what its source alone decides: no dates, no machine paths, no counts that another change can move. Run its guard from every path that can change the source.
 
+## Prove the result and leave a way back
+
+For each decision, name the task, the check that would catch a wrong implementation and the expected result. For example, a filtered export must contain all 12 matches across two pages of six. Check the exact row IDs so duplicated first-page rows cannot pass on count alone. Test the empty filter result and an inaccessible row.
+
+Name the integration owner, shared files, changed interfaces and which tasks must run in sequence. Specify the checks on the combined revision, including suites omitted by default. Compare with the same checks on the pinned base. Distinguish a failing baseline from a new regression. A required skip leaves the result unverified.
+
+End the plan with the success signal, stop condition, rollback or recovery step, and the first unblocked task to resume. Keep release decisions separate. For a partially completed plan, include the last verified revision, checks still owed and what invalidates the checkpoint.
+
 ## Self-Review
 
 After writing the complete plan, look at the spec with fresh eyes and check the plan against it. This is a checklist you run yourself — not a subagent dispatch.
@@ -201,25 +219,6 @@ If you find issues, fix them inline. No need to re-review — just fix and move 
 
 ## Execution Handoff
 
-After saving and self-reviewing the plan, link it for your human partner
-to read. If they have already explicitly supplied an execution method, ask
-them to review the plan and confirm it captures what they want; wait for that
-review before implementation, then use the preserved method. Otherwise, ask
-them to review the plan and choose an execution method before implementation.
+Share the plan and identify the first unblocked task. Honor a requested plan review or a required approval before implementation. A planning request alone stops here. When the owner has already selected an execution method, preserve it. Ask only for a choice that changes scope, risk, cost or authority.
 
-**When no execution method has already been supplied:**
-
-**"Plan complete in the pull request body. Please review the plan. Which execution approach would you prefer?**
-
-- **Subagent-driven** - A fresh subagent implements each task and a fresh reviewer checks it before the next one starts, then a whole-branch review at the end. Most thorough; costs a fresh context per task and per review.
-- **Native** - I implement every task myself in this session, the way this harness runs work, then one fresh reviewer on the most capable model checks the whole branch. Cheapest and fastest; no independent review until the end. Runs well with a mid-tier session model, since the plan carries the design.
-
-**For this plan I recommend <one of the two>, because <one sentence from the plan: how much the tasks depend on each other's interfaces, how many there are, what a shipped mistake would cost>. Does the plan capture what you want, and which approach should we use?"**
-
-**When an execution method has already been supplied:**
-
-**"Plan complete in the pull request body. Please review the plan. Does it capture what you want?"**
-
-**If Subagent-driven chosen:** implement each task with a fresh subagent and a fresh reviewer before the next task.
-
-**If Native chosen:** implement every task in this session, then one fresh reviewer on the whole branch.
+Use one owner for coupled work. If independent tasks justify parallelism, use `swarm` to check ownership, capacity and shared contracts. Delegate only when permitted. Carry the decision IDs, example, allowed paths, stop conditions, verification commands and handoff limit into each brief. Verify the final combined result before reporting completion.

@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `swarm` guides a coordinator through choosing one writer or several, checking ownership, resuming a checkpoint and verifying the combined change. Its optional offline helper detects overlapping paths and shared exclusive resources.
+
+### Changed
+
+- `owner-decisions` distinguishes precedent, partial answers and one-time authority. `grilling` asks only questions whose prerequisites are settled. `writing-plans` carries each decision into acceptance checks, recovery and a bounded handoff.
+
 ## [6.7.0] - 2026-11-17
 
 ### Changed
